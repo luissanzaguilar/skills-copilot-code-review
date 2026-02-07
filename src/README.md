@@ -47,4 +47,6 @@ The application uses a simple data model with meaningful identifiers:
    - Name
    - Grade level
 
-All data is stored in memory, which means data will be reset when the server restarts.
+## Storage and Persistence
+
+The application uses MongoDB as its storage layer, accessed via `pymongo`. In the provided dev container, MongoDB is started and configured by the `.devcontainer` scripts, and `database.py` initializes the required collections and inserts sample activities and students. Data is stored persistently in MongoDB and may remain available across server restarts; sample data is (re)created on startup as needed, typically when collections are missing or empty.
